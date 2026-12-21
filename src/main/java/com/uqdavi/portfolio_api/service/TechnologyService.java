@@ -3,6 +3,7 @@ package com.uqdavi.portfolio_api.service;
 import com.uqdavi.portfolio_api.dto.TechnologyRequest;
 import com.uqdavi.portfolio_api.dto.TechnologyResponse;
 import com.uqdavi.portfolio_api.entity.Technology;
+import com.uqdavi.portfolio_api.exception.ResourceNotFoundException;
 import com.uqdavi.portfolio_api.repository.TechnologyRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -31,6 +32,29 @@ public class TechnologyService {
         Technology technology = new Technology(request.name().trim());
         Technology saved = technologyRepository.save(technology);
         return TechnologyResponse.from(saved);
+    }
+
+    @Transactional(readOnly = true)
+    public TechnologyResponse findById(Long id) {
+        return TechnologyResponse.from(getTechnologyOrThrow(id));
+    }
+
+    @Transactional
+    public TechnologyResponse update(Long id, TechnologyRequest request) {
+        Technology technology = getTechnologyOrThrow(id);
+        technology.setName(request.name().trim());
+        return TechnologyResponse.from(technology);
+    }
+
+    @Transactional
+    public void delete(Long id) {
+        Technology technology = getTechnologyOrThrow(id);
+        technologyRepository.delete(technology);
+    }
+
+    private Technology getTechnologyOrThrow(Long id) {
+        return technologyRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Technology not found with id " + id));
     }
 
 }

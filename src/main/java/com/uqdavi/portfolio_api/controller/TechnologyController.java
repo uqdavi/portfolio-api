@@ -30,4 +30,21 @@ public class TechnologyController {
         return technologyService.create(request);
     }
 
+    @GetMapping("/{id}")
+    public TechnologyResponse findById(@PathVariable Long id) {
+        return technologyService.findById(id);
+    }
+
+    @PutMapping("/{id}")
+    public TechnologyResponse update(@PathVariable Long id,
+                                     @Valid @RequestBody TechnologyRequest request) {
+        return technologyService.update(id, request);
+    }
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void delete(@PathVariable Long id) {
+        technologyService.delete(id);
+    }
+
 }
