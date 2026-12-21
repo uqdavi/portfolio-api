@@ -9,4 +9,8 @@ public interface TechnologyRepository extends JpaRepository<Technology, Long> { 
 
     List<Technology> findAllByOrderByNameAsc();
 
+    boolean existsByNameIgnoreCase(String name);
+
+    boolean existsByNameIgnoreCaseAndIdNot(String name, Long id);
+
 }
