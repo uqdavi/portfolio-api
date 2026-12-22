@@ -73,6 +73,21 @@ public class Project {
         this.updatedAt = now;
     }
 
+    public void update(String title, String description, String imageUrl, String repoUrl,
+                       String liveUrl, boolean vibecoded, int displayOrder,
+                       Set<Technology> technologies) {
+        this.title = title;
+        this.description = description;
+        this.imageUrl = imageUrl;
+        this.repoUrl = repoUrl;
+        this.liveUrl = liveUrl;
+        this.vibecoded = vibecoded;
+        this.displayOrder = displayOrder;
+        this.technologies.clear();
+        this.technologies.addAll(technologies);
+        this.updatedAt = Instant.now();
+    }
+
     public Long getId() { return id; }
     public String getTitle() { return title; }
     public String getDescription() { return description; }

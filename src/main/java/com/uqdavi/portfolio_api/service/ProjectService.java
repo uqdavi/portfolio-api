@@ -57,6 +57,30 @@ public class ProjectService {
         return ProjectResponse.from(projectRepository.save(project));
     }
 
+    @Transactional
+    public ProjectResponse update(Long id, ProjectRequest request) {
+        Project project = getProjectOrThrow(id);
+        Set<Technology> technologies = resolveTechnologies(request.technologyIds());
+
+        project.update(
+                request.title().trim(),
+                request.description().trim(),
+                request.imageUrl(),
+                request.repoUrl(),
+                request.liveUrl(),
+                Boolean.TRUE.equals(request.vibecoded()),
+                request.displayOrder() != null ? request.displayOrder() : 0,
+                technologies);
+
+        return ProjectResponse.from(project);
+    }
+
+    @Transactional
+    public void delete(Long id) {
+        Project project = getProjectOrThrow(id);
+        projectRepository.delete(project);
+    }
+
     private Project getProjectOrThrow(Long id) {
         return projectRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Project not found with id " + id));
