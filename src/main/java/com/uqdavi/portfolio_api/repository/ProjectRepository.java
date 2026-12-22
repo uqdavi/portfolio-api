@@ -16,4 +16,6 @@ public interface ProjectRepository extends JpaRepository<Project, Long> {
     @EntityGraph(attributePaths = "technologies")
     Optional<Project> findById(Long id);
 
+    boolean existsByTechnologies_Id(Long technologyId);
+
 }
